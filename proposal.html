@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #090817;
+  color: white;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 360px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(5,7,27,.18),
+      rgba(11,4,25,.25) 55%,
+      rgba(12,4,23,.55)
+    ),
+    url("question%20image.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.stars, .hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px 2px #d9d6ff;
+  animation: twinkle var(--d) ease-in-out infinite alternate;
+}
+
+.heart {
+  position: absolute;
+  bottom: -10vh;
+  color: #ff9cc5;
+  text-shadow: 0 0 14px #ff4b9c;
+  animation: rise var(--d) linear infinite;
+  opacity: 0;
+}
+
+/* BUTTON GROUP */
+
+.button-row {
+  position: absolute;
+  z-index: 3;
+  top: 44.5%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.proposal-btn {
+  width: 120px;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 30px;
+  font: 600 16px Georgia, serif;
+  letter-spacing: .04em;
+  color: white;
+  padding: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.yes {
+  position: relative;
+  border: 1px solid rgba(255,210,232,.8);
+  background: linear-gradient(135deg,#ff7eb3,#e93683);
+  box-shadow:
+    0 0 20px #ff4d9a,
+    0 0 48px #f04a9766;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.yes:hover {
+  box-shadow: 0 0 28px #ff66aa, 0 0 62px #f04a97a0;
+  transform: scale(1.05);
+}
+
+/* NO BUTTON */
+
+.no-button-area {
+  position: relative;
+  width: 120px;
+  height: 46px;
+  flex: 0 0 120px;
+}
+
+.no {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #ffffff10;
+  border: 1px solid #ffffff9c;
+  backdrop-filter: blur(8px);
+  transition:
+    left 300ms ease-out,
+    top 300ms ease-out;
+}
+
+/* CELEBRATION */
+
+.celebration {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #4b123c 0,
+    #170b2b 48%,
+    #080816 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s, visibility .8s;
+}
+
+.celebration.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.love {
+  font-size: clamp(32px,7vw,76px);
+  font-weight: 400;
+  color: #ffe1ef;
+  text-shadow: 0 0 30px #ff5da9;
+  padding: 24px;
+  animation: appear 1.2s both;
+}
+
+.love span {
+  display: block;
+  font-size: .42em;
+  margin-top: 18px;
+  color: #ffd1e5;
+}
+
+.burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  left: var(--x);
+  bottom: -10vh;
+  font-style: normal;
+  font-size: var(--s);
+  animation: rise var(--d) linear infinite;
+}
+
+.heart-next{display:inline-flex;align-items:center;justify-content:center;margin-top:30px;width:76px;height:76px;border:1px solid #ffd1e5;border-radius:50%;background:linear-gradient(145deg,#ff8dbb,#b52163);color:#fff;text-decoration:none;font:42px Georgia,serif;box-shadow:0 0 28px #ff5da9aa,inset 0 2px 8px #ffffff66;animation:heartbeat 1.25s ease-in-out infinite;transition:transform .2s,box-shadow .2s}.heart-next:hover,.heart-next:focus-visible{transform:scale(1.12);box-shadow:0 0 40px #ff5da9;outline:2px solid #ffe1ef;outline-offset:5px}@keyframes heartbeat{50%{scale:1.1}}/* ANIMATIONS */
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  12% { opacity: .85; }
+  100% {
+    transform: translateY(-115vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .button-row {
+    top: 44.5%;
+    gap: 10px;
+  }
+
+  .proposal-btn {
+    width: 110px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .no-button-area {
+    width: 110px;
+    height: 44px;
+    flex-basis: 110px;
+  }
+
+  .scene {
+    background-position: 55% center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="button-row">
+
+    <button class="proposal-btn yes" id="yes">
+      YES ❤️
+    </button>
+
+    <div class="no-button-area">
+      <button class="proposal-btn no" id="no">
+        NO 🙈
+      </button>
+    </div>
+
+  </div>
+
+</main>
+
+<section class="celebration" id="celebration" aria-hidden="true">
+
+  <div class="burst" id="burst"></div>
+
+  <div class="love">
+    You just made my universe brighter. ❤️
+    <span>Forever starts with you.</span>   <a class="heart-next" href="us%20dot%20art/index.html" aria-label="Open our dot art story">♥</a>
+  </div>
+
+</section>
+
+<script>
+
+// STARS AND FLOATING HEARTS
+
+const stars = document.querySelector("#stars");
+const hearts = document.querySelector("#hearts");
+
+for (let i = 0; i < 100; i++) {
+  const s = document.createElement("i");
+  s.className = "star";
+
+  s.style.cssText = `
+    left: ${Math.random() * 100}%;
+    top: ${Math.random() * 75}%;
+    --d: ${1 + Math.random() * 3}s;
+    animation-delay: ${Math.random() * -4}s;
+  `;
+
+  stars.appendChild(s);
+}
+
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement("i");
+  h.className = "heart";
+  h.textContent = "♥";
+
+  h.style.cssText = `
+    left: ${Math.random() * 100}%;
+    font-size: ${10 + Math.random() * 15}px;
+    --d: ${10 + Math.random() * 14}s;
+    animation-delay: ${-Math.random() * 20}s;
+  `;
+
+  hearts.appendChild(h);
+}
+
+
+// NO BUTTON MOVEMENT
+
+const no = document.querySelector("#no");
+const noArea = document.querySelector(".no-button-area");
+
+let originalX = 0;
+let originalY = 0;
+let currentX = 0;
+let currentY = 0;
+let initialized = false;
+
+function initializeNoButton() {
+  // Record initial button location.
+  // Do not move the button during initialization.
+
+  const rect = no.getBoundingClientRect();
+
+  originalX = rect.left;
+  originalY = rect.top;
+
+  currentX = originalX;
+  currentY = originalY;
+
+  initialized = true;
+}
+
+window.addEventListener("load", initializeNoButton);
+
+
+// Generate a nearby random position after every click.
+
+function moveNoButton() {
+
+  if (!initialized) {
+    initializeNoButton();
+  }
+
+  const buttonWidth = no.offsetWidth;
+  const buttonHeight = no.offsetHeight;
+
+  // Restricted movement: around original position.
+  const maxDistanceX = 100;
+  const maxDistanceY = 60;
+
+  // Keep button inside the viewport.
+  const minX = Math.max(0, originalX - maxDistanceX);
+  const maxX = Math.min(
+    window.innerWidth - buttonWidth,
+    originalX + maxDistanceX
+  );
+
+  const minY = Math.max(0, originalY - maxDistanceY);
+  const maxY = Math.min(
+    window.innerHeight - buttonHeight,
+    originalY + maxDistanceY
+  );
+
+  let newX;
+  let newY;
+  let attempts = 0;
+
+  do {
+    newX = minX + Math.random() * (maxX - minX);
+    newY = minY + Math.random() * (maxY - minY);
+
+    attempts++;
+
+  } while (
+    Math.hypot(newX - currentX, newY - currentY) < 35 &&
+    attempts < 50
+  );
+
+  // Keep the same button element.
+  // Move it using viewport coordinates.
+
+  no.style.position = "fixed";
+  no.style.left = newX + "px";
+  no.style.top = newY + "px";
+  no.style.zIndex = "10";
+
+  currentX = newX;
+  currentY = newY;
+}
+
+
+// ONLY move when NO is actually clicked.
+
+no.addEventListener("click", function(event) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  moveNoButton();
+});
+
+
+// YES BUTTON CELEBRATION
+
+document.querySelector("#yes").addEventListener("click", () => {
+
+  const celebration = document.querySelector("#celebration");
+
+  celebration.classList.add("show");
+  celebration.setAttribute("aria-hidden", "false");
+
+  const burst = document.querySelector("#burst");
+
+  for (let i = 0; i < 55; i++) {
+    const h = document.createElement("i");
+
+    h.textContent = "♥";
+
+    h.style.cssText = `
+      --x: ${Math.random() * 100}%;
+      --s: ${14 + Math.random() * 30}px;
+      --d: ${5 + Math.random() * 8}s;
+      animation-delay: ${-Math.random() * 10}s;
+    `;
+
+    burst.appendChild(h);
+  }
+
+});
+
+
+// Keep the NO button inside the viewport when resized.
+
+window.addEventListener("resize", () => {
+
+  if (!initialized) return;
+
+  if (no.style.position === "fixed") {
+
+    const x = Math.min(
+      Math.max(0, currentX),
+      window.innerWidth - no.offsetWidth
+    );
+
+    const y = Math.min(
+      Math.max(0, currentY),
+      window.innerHeight - no.offsetHeight
+    );
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    currentX = x;
+    currentY = y;
+  }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Forever — Sanju ♥</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--wine:#74132f;--rose:#d73561;--blush:#f8d6df;--paper:#fff9f5;--ink:#57263a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 10%,#ffdce6 0,transparent 32%),radial-gradient(ellipse at 90% 80%,#f4bdcc 0,transparent 34%),linear-gradient(135deg,#fff8f5,#f6d5df);overflow-x:hidden}
+.top{text-align:center;padding:22px 15px 12px}.kicker{text-transform:uppercase;letter-spacing:4px;font-size:10px;color:#a44b67;font-weight:700}.top h1{font:600 clamp(28px,5vw,46px) 'Playfair Display',serif;color:var(--wine);margin:7px 0}.top p{font-size:12px;color:#996075;margin:0}
+.stage{width:min(1120px,96vw);margin:12px auto 35px;perspective:1800px}
+.book-shell{position:relative;min-height:610px;padding:20px;border-radius:26px;background:linear-gradient(135deg,#8b2343,#5a1028);box-shadow:0 28px 70px #59142e38}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px #ead3d4}
+.spread:before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:50%;width:20px;transform:translateX(-50%);background:linear-gradient(90deg,#00000008,#6b203016,#fff9f5aa);pointer-events:none}
+.photo-side{padding:28px 25px 28px 30px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff9f6,#f9e8e8)}
+.photo-frame{width:100%;height:clamp(490px,72vh,760px);padding:10px 10px 36px;background:#fff;box-shadow:0 12px 35px #4e173022;transform:rotate(-1.2deg);position:relative}
+.photo-frame img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#f1dbe1}
+.photo-frame:after{content:"♥  a moment to keep  ♥";position:absolute;bottom:9px;left:0;width:100%;text-align:center;color:#9f3858;font:15px 'Great Vibes',cursive}
+.words-side{padding:48px clamp(24px,4vw,55px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.page-no{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b45a75;font-weight:700}
+.words-side h2{font:600 clamp(27px,3.2vw,42px)/1.13 'Playfair Display',serif;color:var(--wine);margin:16px 0 20px}
+.words-side p{font-size:clamp(13px,1.2vw,15px);line-height:1.85;white-space:pre-line;margin:0;color:#623347}
+.ornament{font:26px 'Great Vibes',cursive;color:#c54b6b;margin-top:24px}
+.cover{grid-template-columns:1fr;min-height:570px;background:linear-gradient(135deg,#fff5f5,#f8d5df)}
+.cover .cover-photo{position:absolute;inset:0}
+.cover .cover-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9)}
+.cover .cover-content{position:relative;z-index:1;min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px;color:white;text-shadow:0 2px 15px #23000d88}
+.cover .cover-content .mini{font-size:11px;text-transform:uppercase;letter-spacing:5px}
+.cover h2{font:500 clamp(48px,8vw,86px)/1.05 'Great Vibes',cursive;margin:20px 0 8px}
+.cover .names{font:500 clamp(18px,3vw,27px) 'Playfair Display',serif;letter-spacing:2px}
+.cover .birthday{margin-top:18px;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.cover .open{margin-top:36px;border:1px solid #fff9;background:#ffffff20;color:white;padding:13px 23px;border-radius:30px;font-weight:600;cursor:pointer;backdrop-filter:blur(5px)}
+.controls{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px auto 0;color:#fff}
+.nav{border:1px solid #ffffff88;background:#ffffff16;color:white;border-radius:50px;padding:11px 20px;font-size:13px;cursor:pointer}
+.nav:hover{background:#ffffff30}.counter{font-size:12px;letter-spacing:2px;min-width:75px;text-align:center}
+.note{text-align:center;color:#fff;font-size:11px;margin:12px 0 0;opacity:.85}
+.turning{animation:turn .48s ease both}@keyframes turn{0%{transform:rotateY(-12deg) translateX(18px);opacity:.25}100%{transform:rotateY(0);opacity:1}}
+.petal{position:fixed;top:-35px;z-index:10;pointer-events:none;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(680deg);opacity:0}}
+.top{display:none}.stage{width:100%;margin:0;perspective:none}.book-shell{min-height:100vh;padding:0;border-radius:0;background:none;box-shadow:none}.spread.cover{position:relative;width:100%;height:100vh;min-height:560px;border-radius:0}.cover .cover-photo img{object-fit:cover;object-position:center 38%;filter:brightness(.62) saturate(.9)}.cover .cover-content{min-height:100vh;padding:30px 20px}.cover .cover-content .mini{font-size:clamp(10px,1.2vw,14px);letter-spacing:7px}.cover h2{font-size:clamp(58px,10vw,132px);margin:22px 0 10px}.cover .names{font-size:clamp(19px,2.7vw,34px);letter-spacing:2px}.cover .birthday{font-size:clamp(11px,1.3vw,16px);letter-spacing:4px;margin-top:28px}.cover .open{font-size:clamp(15px,1.3vw,19px);padding:17px 42px;margin-top:64px;border-width:2px;transition:background .2s,transform .2s}.cover .open:hover{background:#ffffff38;transform:translateY(-2px)}.book-shell:has(#inside:not([hidden])){padding:20px;border-radius:26px;background:linear-gradient(135deg,#8b2343,#5a1028);box-shadow:0 28px 70px #59142e38}.book-shell:has(#inside:not([hidden])) .spread{border-radius:12px}.controls,.note{display:none}.book-shell:has(#inside:not([hidden])) .controls{display:flex}.book-shell:has(#inside:not([hidden])) .note{display:block}
+@media(max-width:760px){.book-shell:has(#inside:not([hidden])){padding:9px;min-height:auto}.spread{grid-template-columns:1fr;min-height:0}.spread:before{display:none}.photo-side{padding:15px 15px 8px}.photo-frame{height:clamp(280px,52vh,440px);max-width:520px}.words-side{padding:22px 23px 28px}.words-side h2{margin:10px 0 12px}.words-side p{font-size:13px;line-height:1.7}.cover,.cover .cover-content{min-height:100vh}.cover .cover-photo img{object-position:center 38%}.cover h2{font-size:clamp(54px,13vw,90px)}.cover .cover-content .mini{letter-spacing:4px}.cover .birthday{letter-spacing:2px;margin-top:22px}.cover .open{margin-top:44px;padding:14px 30px}.controls{gap:10px}.nav{padding:10px 15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="kicker">A little love, kept forever</div><h1>Our Little Forever ♥</h1><p>Turn each page slowly… every memory has a heartbeat.</p></header>
+<main class="stage">
+ <div class="book-shell">
+  <section class="spread cover" id="cover">
+   <div class="cover-photo"><img src="photos/cover.webp" alt="A favourite photo of the couple"></div>
+   <div class="cover-content">
+    <div class="mini">A birthday letter for</div>
+    <h2>My Dear Sanju</h2>
+    <div class="names">HAPPY 19 · THANGAMEE ♥</div>
+    <div class="birthday">A story written with love, laughter & forever</div>
+    <button class="open" id="open">Open our story ♥</button>
+   </div>
+  </section>
+  <section class="spread" id="inside" hidden>
+   <div class="photo-side"><div class="photo-frame"><img id="pageImage" src="photos/page-01.webp" alt="Couple memory"></div></div>
+   <div class="words-side"><div class="page-no" id="pageNo">Chapter 01 · 08</div><h2 id="pageTitle"></h2><p id="pageText"></p><div class="ornament">Always yours… ♥</div></div>
+  </section>
+  <div class="controls"><button class="nav" id="prev">← Previous</button><span class="counter" id="counter">COVER</span><button class="nav" id="next">Next →</button></div>
+  <div class="note">Swipe left or right, or use the arrows to turn the pages.</div>
+  <a class="next-story" href="../proposal.html">Continue to our next story ♥</a>
+ </div>
+</main>
+<script>
+const pages = [
+ {title:"The sweetest beginning",text:`I never knew that one person could become such a special part of my life!!
+I never knew that a simple daily conversation between us could turn into something so beautiful.
+
+Some people come randomly in life like an angel; u are my cutepie angel in my life da sanjuuu 😘`},
+ {title:"That first little text",text:`Babyyy.. I still remember na unku epdi first textpannan nuu…. that’s a kinda laughter 😅
+
+But enna enku en lyff lae photo va pathu pudicha orae paiyan neethannn !! Ana adhu oru immature ana age; ana apo kooda I had a very good impression on u daa. Cuz na loosu mari propose panna apo kooda ne edha simple ha consider panni aduku enna hurt pannatha mari sonna and u said that we can be friendsss…… 🙃🙂‍↔️`},
+ {title:"My friend, my backbone",text:`Anda movement lirthu ne ennoda friend ha; companion ha; soulmate ha.
+
+When I was sad, u used to care me like my dada 🫂. Whenever I felt low, u supported me like my backbone. We shared happiness together and we both had very good understanding btw us.
+
+Konjadays na unkitta ollunga pesla 12th mid la cuz i faced that stupid trauma in my life; but u were the one who consoled me in every situation whenever i lost myself…`},
+ {title:"Our silly little days",text:`Then I joined this foolish clg apo daily namba nalla pesuvom and nane unku naraya mama vela la pathan 😅😂🙏🏻
+
+Future la un mamanar munnadi edhulam sollidathaa da; angaye en appa enna serupala adiparuu … 🤭😂`},
+ {title:"The way you cared",text:`Then i cannot forget that day when i was sick apo ne mattum tha enku athana time call panni care panna.
+
+Na apo yosichan na unku jst oru frnd 🙃.. enku ehh ne evolo care panra na un future wife ku epdi pannuva nuu….
+
+But nachama na nenachi kooda pakala that u are my forever soulmate; my baby; my thangapulla; my pattumahh; my rarest gem; my thanga purushaaa ellame nee mattum thaa lysmm babyyy 😘♾️!!`},
+ {title:"The one I chose",text:`Aduku aprm epdi nu thrla unku enna pudichidirku ennale nimbi mudla suthama 😅
+
+Then i was for damn sure that eni lyff la yarame luv la panna koodathu nu, but andha dialogue ha mothama en mind la delete panna vechitaa neee…..
+
+Enna i knew everything about you; unkum enkum nalla setaagum. Ellarumehh solluvanga la 10th uhh porutham mu correct ha eruku nu; adhu namaku nalla match aagum daa 🧿♥️`},
+ {title:"My forever family",text:`Sollavanthathe marantan daa edho lusu mari ollarinu erukan na vera…
+
+Many many more happy returns of the day daa purshaaa 😘. Na serious ha unna en lover; boyfriend ha lam pakla da, enna en mind la nanu fix panta ne tha en Husband nuuu 😚
+
+Epo kooda unkooda call la pesitu tha type pantu erukannn… Neeyum naanum future la marriage panni namba ku rendu baby erukara mari oru chinna sweet family erukanum daaa… 🥹💍👨‍👩‍👧‍👦♥️`},
+ {title:"Always, in every lifetime",text:`Let infinite misunderstanding; quarrel; enna vanthalumm evolo sanda vanthalum na unna vitu pogamattan 🫂♥️…. Neyum pogamatta nu teriyummm.
+
+Na edachii unna kova paduthura mari pesiruntha or edachi tappu pannirutha sorry daa chlww 🙏🏻🙇🏻‍♀️. Miss u so muchh baby; literally wanna hug u tight and wanna kiss u chlww 💋🫂
+
+Ne ollunga sapdu na solrathula kelu and en mamiyarr and dharshuu akka n un mamaa; ellarayum nalla pathukoo and nammalum avangala future la pathukalam. Neum mamaa aaga pora la so konja porupu oda eru daa… 🤭😘
+
+I’ll be ur mom ur dad ur soulmate ur guardian and ur forever dedicated soul. I may not be perfect, but one thing I promise is that my heart will always choose you ♥️. No matter how many birthdays come and go, I want to be there to celebrate every single one of them with you. ♥️♾️
+
+If I get a thousand lifetimes, I’ll still wish to find you in every single one of them. Because loving you is one of the most beautiful things that has ever happened to me 😚🙂‍↔️…
+
+Happy Birthday once again, my forever person. 🥂♥️. Until my last heartbeat, I hope you never forget how deeply, truly and endlessly you are loved by me 🤌🏻🧿.
+
+I LOVE YOU, MY BABY 😚♥️
+Ummaaaaaa😘🫂
+
+— Ur forever one ♾️♥️`}
+];
+let current=-1, touchStart=0;
+const cover=document.getElementById('cover'), inside=document.getElementById('inside');
+const img=document.getElementById('pageImage'), title=document.getElementById('pageTitle'), text=document.getElementById('pageText');
+const counter=document.getElementById('counter'), no=document.getElementById('pageNo');
+function render(){
+ if(current<0){cover.hidden=false;inside.hidden=true;counter.textContent='COVER';return}
+ cover.hidden=true;inside.hidden=false;
+ const p=pages[current]; img.src=`photos/page-${String(current+1).padStart(2,'0')}.webp`;
+ title.textContent=p.title;text.textContent=p.text;no.textContent=`Chapter ${String(current+1).padStart(2,'0')} · 08`;
+ counter.textContent=`${String(current+1).padStart(2,'0')} / 08`;
+ inside.classList.remove('turning');void inside.offsetWidth;inside.classList.add('turning');
+}
+function next(){if(current<7)current++;else location.href='../proposal.html';render()}
+function prev(){if(current>=0)current--;render()}
+document.getElementById('open').onclick=next;
+document.getElementById('next').onclick=next;
+document.getElementById('prev').onclick=prev;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+const shell=document.querySelector('.book-shell');
+shell.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientX},{passive:true});
+shell.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>55){dx<0?next():prev()}},{passive:true});
+shell.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')touchStart=e.clientX});
+shell.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'){const dx=e.clientX-touchStart;if(Math.abs(dx)>100)dx<0?next():prev()}});
+function petal(){const el=document.createElement('span');el.className='petal';el.textContent=Math.random()>.3?'🌹':'♥';el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*14)+'px';el.style.setProperty('--x',(Math.random()*180-90)+'px');el.style.animationDuration=(8+Math.random()*8)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),17000)}
+setInterval(petal,180);render();
+</script>
+</body></html>
+
+<style>.next-story{display:inline-block;position:relative;z-index:4;margin:12px auto 24px;padding:13px 26px;border:1px solid #f3c2ce;border-radius:999px;background:linear-gradient(135deg,#d66b89,#8d2347);box-shadow:0 8px 24px #28081466,0 0 22px #ef83a044,inset 0 1px #ffffff55;color:#fff;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1.2px;transition:transform .2s,box-shadow .2s}.next-story:hover,.next-story:focus-visible{transform:translateY(-2px);box-shadow:0 12px 30px #28081488,0 0 32px #ef83a077;outline:2px solid #ffe1e8;outline-offset:3px}</style>
